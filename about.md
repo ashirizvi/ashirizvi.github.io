@@ -4,14 +4,15 @@ title: About
 permalink: /about/
 ---
 
-Product Management, Financial Services, Data Analysis
+Product Management, Payments and Financial Services
 
 ### More Information
 
 Product Manager
-- Experience in Finance and Ethical Supply Chain
-- Passed CFA Level III, MBA Finance
-- Data Analyst Nano degree From Udacity
+- Payments product leader with experience in building fintech platforms across the US and Canada
+- Currently focused on processor integrations, tokenization, and merchant reporting tools
+- MBA in Finance, CFA Program — based in New Jersey
+
 
 
 ### Contact me
