@@ -1,18 +1,1046 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashi Rizvi — Payments &amp; Fintech Product Manager</title>
+<meta name="description" content="Ashi Rizvi: payments and fintech product manager. CFA (all 3 levels passed). Building with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* EDITORIAL BENTO PORTFOLIO — Ashi Rizvi
+   VOICE: calm, high-taste, editorial product leader (Canva-inspired magazine + bento rhythm)
+   PALETTE: warm alabaster #faf9f6, crisp paper #ffffff, deep forest #0c3b2e, botanical sage #e9f3ee, warm sand #f3eee4, emerald accent #0f8a5f, warm gold #d4962a
+   TYPE: Fraunces (editorial serif display + italic accents) + Plus Jakarta Sans (clean geometric UI & body)
+   LAYOUT: floating frosted nav -> asymmetric editorial hero + framed portrait -> 4-tile proof bento -> asymmetric case study bento (FreedomPay lead + BlocPal + Banking foundations) -> deep forest career route -> AI bento -> Projects -> editorial About spread -> rounded dark forest Contact banner */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#faf9f6, #0b110e);
+  --surface: light-dark(#ffffff, #121c17);
+  --surface-2: light-dark(#f3eee4, #17241e);
+  --sage: light-dark(#e8f3ed, #132820);
+  --forest: #0c3b2e;
+  --forest-deep: #082920;
+  --ink: light-dark(#141816, #eef4f0);
+  --soft: light-dark(#525b56, #a4b5ac);
+  --accent: light-dark(#0f8a5f, #3cd095);
+  --gold: #d4962a;
+  --rule: light-dark(#e5e1d8, #22352c);
+  --shadow: light-dark(0 12px 32px rgba(12, 59, 46, .06), 0 12px 32px rgba(0, 0, 0, .35));
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 84px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.65 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 em, h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+h2 { font-size: clamp(30px, 3.8vw, 44px); margin-bottom: 10px; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; line-height: 1.25; }
+a { color: var(--accent); text-underline-offset: 3px; }
+p { margin: 0 0 14px; max-width: 64ch; }
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.section { padding: clamp(44px, 6vw, 84px) 0; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.lede { font-size: 17px; color: var(--soft); max-width: 58ch; }
 
-      <div class="entry">
-        {{ post.excerpt }}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* FLOATING NAVIGATION */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px max(5vw, 18px) 0;
+}
+.nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rule);
+  box-shadow: 0 4px 20px rgba(12, 59, 46, 0.05);
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+  letter-spacing: -0.02em;
+}
+.nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.nav nav a {
+  color: var(--soft);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+.nav nav a:hover, .nav nav a:focus-visible { color: var(--ink); }
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.theme-btn:hover, .theme-btn:focus-visible { border-color: var(--accent); outline: none; }
+@media (max-width: 680px) {
+  .nav-wrap { padding: 8px 12px 0; }
+  .nav { border-radius: 20px; padding: 10px 14px; gap: 8px 14px; }
+  .nav nav { order: 3; width: 100%; justify-content: space-between; gap: 4px 10px; }
+}
+
+/* EDITORIAL HERO + BENTO PROOF */
+.hero { padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 3vw, 40px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+:root[data-theme="dark"] .status-pill { color: #9be8c6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .status-pill { color: #9be8c6; }
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.hero h1 {
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.03;
+  max-width: 15ch;
+  margin-bottom: 20px;
+}
+.hero .lede {
+  font-size: clamp(16px, 1.45vw, 17.5px);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn.main {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #f6faf7;
+}
+.btn:hover, .btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* PORTRAIT CARD */
+.portrait-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  max-width: 380px;
+  justify-self: end;
+  width: 100%;
+}
+.portrait-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  object-fit: cover;
+  object-position: 50% 14%;
+}
+.portrait-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 8px 4px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.portrait-meta strong { color: var(--ink); font-weight: 600; }
+.cred-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* PROOF BENTO STRIP */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.metric.tint { background: var(--sage); border-color: transparent; }
+.metric.sand { background: var(--surface-2); border-color: transparent; }
+.metric .num {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.metric .num .minus { margin-right: 0.05em; }
+.metric .lab { font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .portrait-card { order: -1; justify-self: start; max-width: 240px; padding: 8px; border-radius: 22px; }
+  .portrait-frame { border-radius: 15px; }
+  .portrait-frame img { aspect-ratio: 1 / 1; }
+  .portrait-meta { padding: 10px 4px 2px; font-size: 12px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .metrics { gap: 10px; }
+  .metric { padding: 16px; border-radius: 18px; }
+}
+
+/* SELECTED WORK — ASYMMETRIC BENTO */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+}
+.work-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.case-card.lead {
+  grid-column: span 12;
+  background: var(--surface);
+  border-top: 4px solid var(--forest);
+}
+.case-card.mid {
+  grid-column: span 7;
+  background: var(--sage);
+  border-color: transparent;
+  box-shadow: none;
+}
+.case-card.side {
+  grid-column: span 5;
+  background: var(--surface-2);
+  border-color: transparent;
+  box-shadow: none;
+}
+.case-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.case-card h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+.triad > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.triad dt, .stack-dl dt {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.triad dd, .stack-dl dd {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+.stack-dl { margin: 0; display: grid; gap: 14px; }
+
+.deep {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.deep summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  list-style: none;
+  transition: border-color 0.15s ease;
+}
+.deep summary::-webkit-details-marker { display: none; }
+.deep summary::before { content: "+"; font-weight: 700; color: var(--accent); }
+.deep[open] summary::before { content: "−"; }
+.deep summary:hover, .deep summary:focus-visible { border-color: var(--accent); outline: none; }
+.deep ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+
+.mini-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.mini-list li {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.mini-list li:first-child { padding-top: 0; border-top: 0; }
+.mini-list .m-org { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.mini-list b { display: block; font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+.mini-list p { font-size: 14px; color: var(--soft); margin: 0; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.tags span {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+  .triad { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .case-card.mid, .case-card.side { grid-column: span 12; }
+}
+
+/* DEEP FOREST CAREER ROUTE BAND */
+.route-band {
+  background: var(--forest);
+  color: #edf5f0;
+  border-radius: 34px;
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 44px);
+  position: relative;
+  overflow: hidden;
+}
+.route-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 12%, rgba(60, 208, 149, 0.16), transparent 45%);
+  pointer-events: none;
+}
+.route-band .eyebrow { color: #7ce6b8; }
+.route-band .eyebrow::before { background: #7ce6b8; }
+.route-band h2 { color: #ffffff; max-width: 24ch; margin-bottom: 32px; }
+.route-band h2 em { color: #7ce6b8; }
+.line {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+}
+.line::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 13px;
+  height: 2px;
+  background: rgba(124, 230, 184, 0.35);
+}
+.stop { position: relative; }
+.dot {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--forest);
+  border: 4px solid #7ce6b8;
+  margin-bottom: 14px;
+  position: relative;
+}
+.stop.now .dot {
+  background: var(--gold);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(212, 150, 42, 0.28);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 11px rgba(212, 150, 42, 0.12); } }
+.yr { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7ce6b8; }
+.stop.now .yr { color: #f6c96b; }
+.city { font-family: var(--serif); font-size: 20px; color: #ffffff; margin: 2px 0 6px; line-height: 1.15; }
+.what { font-size: 13.5px; line-height: 1.5; color: rgba(237, 245, 240, 0.78); margin: 0; }
+@media (max-width: 960px) {
+  .route-band { border-radius: 26px; }
+  .line { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .line::before { left: 12px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .stop { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 16px; padding-bottom: 20px; }
+  .stop:last-child { padding-bottom: 0; }
+  .dot { grid-row: 1 / 4; margin: 0; }
+}
+
+/* AI BENTO + PROJECTS */
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+.ai-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ai-card.featured {
+  grid-column: span 5;
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #edf5f0;
+}
+.ai-card.featured h3 { color: #ffffff; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.ai-card.featured p { color: rgba(237, 245, 240, 0.8); margin: 0; font-size: 15px; }
+.ai-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(124, 230, 184, 0.16);
+  color: #7ce6b8;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.ai-stack {
+  grid-column: span 7;
+  display: grid;
+  gap: 18px;
+}
+.ai-card p { margin: 0; font-size: 14.5px; color: var(--soft); }
+@media (max-width: 860px) {
+  .ai-card.featured, .ai-stack { grid-column: span 12; }
+}
+
+/* PROJECTS */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 26px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.proj-card:hover, .proj-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  outline: none;
+}
+.proj-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.proj-k { font-size: 12.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.proj-arrow { font-size: 18px; color: var(--soft); }
+.proj-card h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 8px; }
+.proj-card p { font-size: 14.5px; color: var(--soft); margin: 0; }
+@media (max-width: 720px) { .proj-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* EDITORIAL ABOUT SPREAD */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4.5vw, 56px);
+  align-items: start;
+}
+.pullquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(21px, 2.2vw, 25px);
+  line-height: 1.35;
+  color: var(--ink);
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+  margin: 0 0 22px;
+}
+.facts-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.facts-card h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 14px; }
+.facts { margin: 0; }
+.facts div {
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+}
+.facts div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.facts dd { margin: 0; font-size: 14.5px; color: var(--soft); line-height: 1.5; }
+.tool-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tool-pills span {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+@media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* CONTACT BANNER + FOOTER */
+.contact-box {
+  background: var(--forest-deep);
+  color: #edf5f0;
+  border-radius: 32px;
+  padding: clamp(32px, 5vw, 56px) clamp(22px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+.contact-box h2 { color: #ffffff; margin-bottom: 8px; }
+.contact-box h2 em { color: #7ce6b8; }
+.contact-box p { color: rgba(237, 245, 240, 0.78); margin-bottom: 18px; }
+.mail {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.contact-box .btn {
+  background: transparent;
+  border-color: rgba(237, 245, 240, 0.35);
+  color: #ffffff;
+}
+.contact-box .btn.main {
+  background: #7ce6b8;
+  border-color: #7ce6b8;
+  color: #062119;
+}
+.copy {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(237, 245, 240, 0.35);
+  background: transparent;
+  color: #ffffff;
+  font: 600 14.5px var(--sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.copy:hover, .copy:focus-visible { border-color: #7ce6b8; transform: translateY(-1px); outline: none; }
+
+footer {
+  padding: 28px 0 40px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <header class="nav">
+    <a class="brand" href="#top">Ashi Rizvi</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#route">Route</a>
+      <a href="#ai">AI</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch light / dark theme">☾</button>
+  </header>
+</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to Product Manager roles · NY / Philadelphia</div>
+          <h1>Product manager across banking, <em>fintech</em> &amp; payments</h1>
+          <p class="lede">I'm Ashi Rizvi, a fintech product manager with 8+ years of experience building SaaS products in the space of payment wallets, payment reporting platforms, tokenization and trading platforms. I bring subject-matter expertise in two domains: payments, from years of building payment products, and finance, from an MBA in Finance and passing all three levels of the CFA.</p>
+          <div class="cta">
+            <a class="btn main" href="https://www.linkedin.com/in/ashirizvi">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/ashirizvi">GitHub ↗</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="portrait-card">
+          <div class="portrait-frame">
+            <img src="ashi.jpg" alt="Portrait of Ashi Rizvi">
+          </div>
+          <figcaption class="portrait-meta">
+            <span><strong>West Windsor, NJ</strong></span>
+            <span class="cred-chip">CFA (all 3 levels passed)</span>
+            <span class="cred-chip">MBA Finance</span>
+          </figcaption>
+        </figure>
       </div>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+      <div class="metrics" aria-label="Career highlights">
+        <div class="metric tint">
+          <div class="num">8+ yrs</div>
+          <div class="lab">Building fintech, banking &amp; payments products</div>
+        </div>
+        <div class="metric">
+          <div class="num">3x</div>
+          <div class="lab">Increase in customer sign-ups on BlocPal's apps</div>
+        </div>
+        <div class="metric sand">
+          <div class="num"><span class="minus">−</span>15%</div>
+          <div class="lab">Support calls after automating back-office payments</div>
+        </div>
+        <div class="metric">
+          <div class="num">Millions</div>
+          <div class="lab">Daily transactions behind the reporting platform I led</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Selected Work</div>
+          <h2>Products built for <em>scale</em> &amp; trust</h2>
+        </div>
+        <p class="lede">Scannable at a glance—open any deep dive for interview details.</p>
+      </div>
+
+      <div class="work-bento">
+        <article class="case-card lead">
+          <div class="case-top">
+            <span class="org-pill">FreedomPay · 2024–2026</span>
+            <div class="tags" style="margin:0;padding:0"><span>Reporting</span><span>PSP integrations</span><span>UAT &amp; Roadmap</span></div>
+          </div>
+          <h3>Replacing a legacy enterprise reporting platform, 0 to 1</h3>
+          <dl class="triad">
+            <div>
+              <dt>Problem</dt>
+              <dd>Enterprise merchants needed near real-time reporting across millions of daily payment transactions, and the legacy platform couldn't keep up.</dd>
+            </div>
+            <div>
+              <dt>What I did</dt>
+              <dd>Led the replacement with a third-party vendor, owned the reporting roadmap and migration plan, and aligned stakeholders on priorities and sequencing.</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>A new application built from the ground up and taken through beta, designed for compliance and performance at scale.</dd>
+            </div>
+          </dl>
+          <details class="deep">
+            <summary>Deep dive for interviews</summary>
+            <ul>
+              <li>Owned and prioritized the product backlog (PRDs, epics, user stories with acceptance criteria) and led UAT to validate business outcomes ahead of beta.</li>
+              <li>Built payment refund features for hotel clients, partnering with engineering and client-facing teams and iterating on direct customer feedback.</li>
+              <li>Partnered with engineering on payment processor and PSP API integrations, and drove payment gateway modernization to a modern architecture and UX.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="case-card mid">
+          <div class="case-top">
+            <span class="org-pill">BlocPal · 2020–2023</span>
+          </div>
+          <h3>Payments &amp; neo-banking apps, web and mobile</h3>
+          <dl class="stack-dl">
+            <div>
+              <dt>Problem</dt>
+              <dd>A B2B2C fintech needed payment and banking apps that customers would sign up for, and a back office that didn't drown support.</dd>
+            </div>
+            <div>
+              <dt>What I did</dt>
+              <dd>Reported directly to the CEO, owned the roadmap end to end, ran user research and market analysis, and automated back-office payment processes.</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>3x increase in customer sign-ups and 15% fewer support calls.</dd>
+            </div>
+          </dl>
+          <details class="deep">
+            <summary>Deep dive for interviews</summary>
+            <ul>
+              <li>Directed web and mobile wallet apps focused on card-based payment methods and blockchain-based digital wallets.</li>
+              <li>Integrated KYC and AML checks into the mobile wallet onboarding flow, meeting regulatory requirements while keeping sign-up friction low.</li>
+              <li>Tracked wallet adoption and user behavior in Amplitude to guide ongoing product strategy.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>0 to 1</span><span>KYC/AML</span><span>Digital wallets</span></div>
+        </article>
+
+        <aside class="case-card side" aria-label="Earlier banking and platform foundations">
+          <div class="case-top">
+            <span class="org-pill">Earlier Foundations</span>
+          </div>
+          <h3>Banking &amp; global platforms</h3>
+          <ul class="mini-list">
+            <li>
+              <div class="m-org">ICICI Bank · Mumbai</div>
+              <b>Forex (FX) trading platform launch</b>
+              <p>Coordinated requirements, development and UAT alongside Middle Office, Back Office, Risk and Compliance for private banking clients in Singapore.</p>
+            </li>
+            <li>
+              <div class="m-org">SEDEX · London</div>
+              <b>Platform migration &amp; +15% user growth</b>
+              <p>Led an IT system migration and upgrade for an ethical supply chain platform used by major global retailers.</p>
+            </li>
+            <li>
+              <div class="m-org">FairStreet · Gurgaon</div>
+              <b>0-to-1 SMB crowdfunding platform</b>
+              <p>Shaped a crowdfunding platform for US small businesses through market analysis and cross-functional delivery.</p>
+            </li>
+          </ul>
+          <div class="tags"><span>Capital Markets</span><span>Risk &amp; Compliance</span><span>UAT</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="route" style="padding-top:12px">
+    <div class="wrap">
+      <div class="route-band" aria-labelledby="route-h">
+        <div class="eyebrow">The Route So Far</div>
+        <h2 id="route-h">Four countries, one thread through <em>payments</em> and finance</h2>
+        <ol class="line">
+          <li class="stop now"><span class="dot"></span><div class="yr">Now</div><div class="city">New Jersey</div><p class="what">Building AI websites, apps &amp; agents; Product Faculty Fellowship</p></li>
+          <li class="stop"><span class="dot"></span><div class="yr">2024</div><div class="city">United States</div><p class="what">FreedomPay: reporting platform, PSP integrations &amp; gateway modernization</p></li>
+          <li class="stop"><span class="dot"></span><div class="yr">2020</div><div class="city">Toronto</div><p class="what">BlocPal: B2B2C payment wallets, KYC/AML onboarding &amp; neo-banking</p></li>
+          <li class="stop"><span class="dot"></span><div class="yr">2012</div><div class="city">Gurgaon</div><p class="what">FairStreet: 0-to-1 crowdfunding platform for US small businesses</p></li>
+          <li class="stop"><span class="dot"></span><div class="yr">2008</div><div class="city">London</div><p class="what">SEDEX: migrated &amp; upgraded an ethical supply chain platform (+15% growth)</p></li>
+          <li class="stop"><span class="dot"></span><div class="yr">2007</div><div class="city">Mumbai</div><p class="what">ICICI Bank: launched a forex trading platform for Singapore private banking</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Building with AI</div>
+          <h2>Hands-on with <em>modern</em> AI workflows</h2>
+        </div>
+        <p class="lede">I use AI the way I'd want my team to: to move faster on real product work, build hands-on, and understand what models get wrong.</p>
+      </div>
+
+      <div class="ai-grid">
+        <article class="ai-card featured">
+          <span class="ai-badge">Active Fellowship</span>
+          <h3>Product Faculty Fellowship</h3>
+          <p>Participating in cohorts covering AI product management, building AI agents, and hands-on product workflows—turning theory into working software.</p>
+        </article>
+        <div class="ai-stack">
+          <article class="ai-card">
+            <h3>AI in the PM workflow</h3>
+            <p>At FreedomPay I used generative AI daily to draft PRDs and design documents, and built AI agents to automate product workflows.</p>
+          </article>
+          <article class="ai-card">
+            <h3>Hands-on AI projects</h3>
+            <p>Building websites, applications and payments prototypes—testing models on real and synthetic data and sharing work at <a href="https://github.com/ashirizvi">github.com/ashirizvi</a>.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" style="padding-top:12px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Projects</div>
+          <h2>Where finance meets <em>data</em></h2>
+        </div>
+      </div>
+      <div class="proj-grid">
+        <a class="proj-card" href="https://ashirizvi.github.io/Sentiment-Analysis-of-Earnings-Call-Transcripts/">
+          <div class="proj-top"><span class="proj-k">Finance · NLP</span><span class="proj-arrow" aria-hidden="true">↗</span></div>
+          <h3>Sentiment analysis of earnings call transcripts</h3>
+          <p>Reading the tone of management commentary as a signal, where finance meets language models.</p>
+        </a>
+        <a class="proj-card" href="https://github.com/ashirizvi">
+          <div class="proj-top"><span class="proj-k">Data · Python</span><span class="proj-arrow" aria-hidden="true">↗</span></div>
+          <h3>Data analysis foundations</h3>
+          <p>A/B testing, lending data (Prosper) and exploratory analysis in Python, Tableau and Excel.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <div class="eyebrow">About</div>
+          <h2>Finance rigor, <em>anthropology</em> curiosity</h2>
+          <blockquote class="pullquote">“My first training was in anthropology, living with communities in the Himalayas. It still shapes how I do user research: listen first, assume less.”</blockquote>
+          <p>I've lived and worked in India, the UK, Canada and the US, and changed careers more than once on the way to product. I started in finance—an MBA, then all three levels of the CFA Program—which is why I care about payment economics as much as the user experience.</p>
+          <p>Outside work I'm drawn to poetry, literature, philosophy and psychology—I write about them on <a href="https://writing.ashirizvi.com">my blog</a> and run an Instagram page sharing poetry and life's wisdom.</p>
+        </div>
+        <aside class="facts-card" aria-label="Quick profile facts">
+          <h3>At a glance</h3>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Payments, fintech, banking &amp; digital wallets</dd></div>
+            <div><dt>Strengths</dt><dd>PSP integrations, KYC/AML onboarding, reporting &amp; analytics, PCI &amp; risk, UAT, Agile delivery</dd></div>
+            <div>
+              <dt>Tools</dt>
+              <dd>
+                <div class="tool-pills">
+                  <span>Amplitude</span><span>Jira</span><span>ADO</span><span>Confluence</span><span>Figma</span><span>Python</span><span>Tableau</span>
+                </div>
+              </dd>
+            </div>
+            <div><dt>Looking for</dt><dd>Product Manager roles at banks, fintechs, payments companies, or startups (NY / Philadelphia)</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top:12px;padding-bottom:20px">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Let's talk <em>fintech</em></h2>
+          <p>Open to Product Manager roles at banks, fintechs, payments companies, and startups.</p>
+          <div class="mail">ashi.rizvi@gmail.com</div>
+        </div>
+        <div class="cta">
+          <button class="copy" id="copyMail" type="button">Copy email</button>
+          <a class="btn main" href="https://www.linkedin.com/in/ashirizvi">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/ashirizvi">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Ashi Rizvi · West Windsor, New Jersey</span>
+    <span>CFA (all 3 levels passed) · MBA Finance</span>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copyMail');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('ashi.rizvi@gmail.com'); b.textContent = 'Copied ✓'; }
+    catch (e) { b.textContent = 'Select address to copy'; }
+    setTimeout(() => { b.textContent = 'Copy email'; }, 2200);
+  });
+
+  const t = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const syncIcon = () => {
+    const isDark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    t.textContent = isDark ? '☀' : '☾';
+  };
+  syncIcon();
+  t.addEventListener('click', () => {
+    const isDark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    syncIcon();
+  });
+}
+</script>
+</body>
+</html>
